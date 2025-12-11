@@ -1,0 +1,27 @@
+from google.colab import files
+uploaded = files.upload()
+import numpy as np
+import pandas as pd
+import sqlite3
+databse='database.sqlite'
+conn=pd.read_sql("""SELECT*
+                    From sqlite_master
+                    WHERE type'table'""",conn)
+joined_city = pd.read_sql("""SELECT c.Country_ID,c.Country_Name,ci.City_Name
+                              FROM country c
+                              INNER JOIN city ci
+                              ON c.Country_ID==ci.Country_id""",conn)
+joined_city
+joined_left = pd.read_sql("""SELECT *
+                              FROM player LEFT JOIN season
+                              ON player.Player_Id==season.Man_of_the_series""",con)
+joined_left
+joined_cross=pd.read_sql("""SELECT c.Country_Id,c.Country_Name,ci.City_Name
+                            FROM country c
+                            CROSS JOIN city ci""",conn)
+joined_cross
+union=pd.read_sql("""SELECT Player_Name
+                      FROM Player
+                      UNION 
+                      SELECT Team_Name
+                      FROM team""",conn)
